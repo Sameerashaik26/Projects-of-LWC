@@ -1,0 +1,52 @@
+<template>
+  <lightning-card title="Gemini Chat" icon-name="standard:conversation">
+    <div class="slds-p-around_small">
+      <!-- Prompt Input -->
+      <lightning-textarea
+        name="prompt"
+        label="Enter prompt"
+        value={prompt}
+        onchange={handlePromptChange}
+        placeholder="Ask the model something..."
+      ></lightning-textarea>
+
+      <!-- Buttons -->
+      <div class="slds-m-top_small">
+        <lightning-button
+          label={buttonLabel}
+          onclick={sendPrompt}
+          variant="brand"
+          disabled={isButtonDisabled}
+        ></lightning-button>
+
+        <lightning-button
+          label="Clear"
+          onclick={clear}
+          variant="neutral"
+          class="slds-m-left_small"
+        ></lightning-button>
+      </div>
+
+      <!-- Spinner -->
+      <template if:true={isLoading}>
+        <div class="slds-m-top_small">
+          <lightning-spinner alternative-text="Loading" size="small"></lightning-spinner>
+          <span class="slds-m-left_x-small">Waiting for response…</span>
+        </div>
+      </template>
+
+      <!-- Error Message -->
+      <template if:true={error}>
+        <div class="slds-m-top_small slds-text-color_error">{error}</div>
+      </template>
+
+      <!-- AI Response -->
+      <template if:true={responseText}>
+        <div class="slds-box slds-m-top_medium">
+          <h3 class="slds-text-heading_small slds-m-bottom_x-small">AI response</h3>
+          <div style="white-space:pre-wrap">{responseText}</div>
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>

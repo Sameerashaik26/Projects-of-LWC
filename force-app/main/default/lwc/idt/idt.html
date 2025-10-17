@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Account CRUD with Datatable">
+        <lightning-datatable
+            key-field="Id"
+            data={data}
+            columns={columns}
+            draft-values={draftValues}
+            onsave={handleSave}
+            onrowaction={handleRowAction}>
+        </lightning-datatable>
+    </lightning-card>
+</template>
